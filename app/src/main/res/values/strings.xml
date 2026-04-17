@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">laba4</string>
+    <string name="app_name">Мой Город</string>
+    <string name="welcome">Добро пожаловать в Санкт-Петербург!</string>
+    <string name="popular">Популярные места</string>
 </resources>

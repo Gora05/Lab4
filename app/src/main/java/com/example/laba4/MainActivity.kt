@@ -11,6 +11,7 @@ import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.*
 import com.example.laba4.databinding.ActivityMainBinding
+import com.example.laba4.data.DataSource
 import com.google.android.material.navigation.NavigationView
 
 class MainActivity : AppCompatActivity() {
@@ -48,18 +49,12 @@ class MainActivity : AppCompatActivity() {
         }
 
         mainViewModel = ViewModelProvider(this)[MainViewModel::class.java]
-
         mainViewModel.isDrawerOpen.observe(this) { isOpen ->
             if (isOpen) drawerLayout.open() else drawerLayout.close()
         }
-
         drawerLayout.addDrawerListener(object : DrawerLayout.DrawerListener {
-            override fun onDrawerOpened(drawerView: View) {
-                mainViewModel.setDrawerOpen(true)
-            }
-            override fun onDrawerClosed(drawerView: View) {
-                mainViewModel.setDrawerOpen(false)
-            }
+            override fun onDrawerOpened(drawerView: View) { mainViewModel.setDrawerOpen(true) }
+            override fun onDrawerClosed(drawerView: View) { mainViewModel.setDrawerOpen(false) }
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {}
             override fun onDrawerStateChanged(newState: Int) {}
         })
@@ -79,8 +74,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun navigateToCategory(categoryId: Int) {
-        val action = CategoryDetailFragmentDirections.actionGlobalCategoryDetailFragment(categoryId)
-        navController.navigate(action)
+        val bundle = Bundle().apply {
+            putInt("categoryId", categoryId)
+        }
+        navController.navigate(R.id.categoryDetailFragment, bundle)
     }
 
     override fun onSupportNavigateUp(): Boolean {
