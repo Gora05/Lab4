@@ -5,14 +5,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.navArgs
+import androidx.lifecycle.ViewModelProvider
+import com.example.laba4.R
+import com.example.laba4.SharedViewModel
 import com.example.laba4.data.DataSource
 import com.example.laba4.databinding.FragmentDetailBinding
 
 class DetailFragment : Fragment() {
     private var _binding: FragmentDetailBinding? = null
     private val binding get() = _binding!!
-    private val args: DetailFragmentArgs by navArgs()
+    private lateinit var sharedViewModel: SharedViewModel
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentDetailBinding.inflate(inflater, container, false)
@@ -21,11 +23,18 @@ class DetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val recommendation = DataSource.getRecommendationById(args.recommendationId)
-        if (recommendation != null) {
-            binding.tvDetailTitle.text = recommendation.name
-            binding.tvDetailDescription.text = recommendation.description
-            binding.ivDetailImage.setImageResource(recommendation.imageResId)
+
+        sharedViewModel = ViewModelProvider(requireActivity())[SharedViewModel::class.java]
+
+        sharedViewModel.selectedRecommendationId.observe(viewLifecycleOwner) { recommendationId ->
+            if (recommendationId != null) {
+                val recommendation = DataSource.getRecommendationById(recommendationId)
+                if (recommendation != null) {
+                    binding.tvDetailTitle.text = recommendation.name
+                    binding.tvDetailDescription.text = recommendation.description
+                    binding.ivDetailImage.setImageResource(recommendation.imageResId)
+                }
+            }
         }
     }
 

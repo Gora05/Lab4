@@ -11,7 +11,6 @@ import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.*
 import com.example.laba4.databinding.ActivityMainBinding
-import com.example.laba4.data.DataSource
 import com.google.android.material.navigation.NavigationView
 
 class MainActivity : AppCompatActivity() {
@@ -21,6 +20,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var mainViewModel: MainViewModel
+    private lateinit var sharedViewModel: SharedViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,6 +58,8 @@ class MainActivity : AppCompatActivity() {
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {}
             override fun onDrawerStateChanged(newState: Int) {}
         })
+
+        sharedViewModel = ViewModelProvider(this)[SharedViewModel::class.java]
     }
 
     private fun handleDrawerItemClick(item: MenuItem) {
@@ -74,10 +76,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun navigateToCategory(categoryId: Int) {
-        val bundle = Bundle().apply {
-            putInt("categoryId", categoryId)
-        }
-        navController.navigate(R.id.categoryDetailFragment, bundle)
+        sharedViewModel.selectCategory(categoryId)
+        navController.navigate(R.id.categoryDetailFragment)
     }
 
     override fun onSupportNavigateUp(): Boolean {

@@ -9,46 +9,25 @@
         android:id="@+id/homeFragment"
         android:name="com.example.laba4.ui.HomeFragment"
         android:label="Главная"
-        tools:layout="@layout/fragment_home">
-        <action
-            android:id="@+id/action_homeFragment_to_detailFragment"
-            app:destination="@id/detailFragment" />
-    </fragment>
+        tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/categoriesFragment"
         android:name="com.example.laba4.ui.CategoriesFragment"
         android:label="Категории"
-        tools:layout="@layout/fragment_categories">
-        <action
-            android:id="@+id/action_categoriesFragment_to_categoryDetailFragment"
-            app:destination="@id/categoryDetailFragment" />
-    </fragment>
+        tools:layout="@layout/fragment_categories" />
 
     <fragment
         android:id="@+id/categoryDetailFragment"
         android:name="com.example.laba4.ui.CategoryDetailFragment"
         android:label="Детали категории"
-        tools:layout="@layout/fragment_category_detail">
-
-        <action
-            android:id="@+id/action_categoryDetailFragment_to_detailFragment"
-            app:destination="@id/detailFragment" />
-
-        <argument
-            android:name="categoryId"
-            app:argType="integer" />
-    </fragment>
+        tools:layout="@layout/fragment_category_detail" />
 
     <fragment
         android:id="@+id/detailFragment"
         android:name="com.example.laba4.ui.DetailFragment"
         android:label="Детали места"
-        tools:layout="@layout/fragment_detail">
-        <argument
-            android:name="recommendationId"
-            app:argType="integer" />
-    </fragment>
+        tools:layout="@layout/fragment_detail" />
 
     <fragment
         android:id="@+id/aboutFragment"
@@ -59,8 +38,5 @@
         android:id="@+id/settingsFragment"
         android:name="com.example.laba4.ui.SettingsFragment"
         android:label="Настройки" />
-    <action
-        android:id="@+id/actionGlobalCategoryDetailFragment"
-        app:destination="@id/categoryDetailFragment" />
 
 </navigation>
