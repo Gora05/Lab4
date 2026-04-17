@@ -2,4 +2,56 @@
     <string name="app_name">Мой Город</string>
     <string name="welcome">Добро пожаловать в Санкт-Петербург!</string>
     <string name="popular">Популярные места</string>
+    <string name="category_default">Категория</string>
+
+    <string name="category_coffee">Кофейни</string>
+    <string name="category_restaurants">Рестораны</string>
+    <string name="category_parks">Парки</string>
+    <string name="category_shopping">Торговые центры</string>
+    <string name="category_kids">Для детей</string>
+
+    <string name="coffee_starbucks">Starbucks Центральный</string>
+    <string name="coffee_starbucks_desc">Уютная атмосфера, отличный латте</string>
+    <string name="coffee_bean">Coffee Bean</string>
+    <string name="coffee_bean_desc">Лучший эспрессо в городе</string>
+    <string name="coffee_art">Арт-кафе</string>
+    <string name="coffee_art_desc">Кофе ручной обжарки, десерты</string>
+    <string name="coffee_comfort">Кофейня «Уют»</string>
+    <string name="coffee_comfort_desc">Домашняя атмосфера и свежая выпечка</string>
+
+    <string name="rest_pasta">Райская паста</string>
+    <string name="rest_pasta_desc">Настоящая итальянская кухня</string>
+    <string name="rest_sushi">Мастер суши</string>
+    <string name="rest_sushi_desc">Свежие суши и сашими</string>
+    <string name="rest_burger">Бургерная №1</string>
+    <string name="rest_burger_desc">Сочные бургеры с крафтовым пивом</string>
+    <string name="rest_georgian">Грузинский дворик</string>
+    <string name="rest_georgian_desc">Хинкали, хачапури и живая музыка</string>
+
+    <string name="park_central">Центральный парк</string>
+    <string name="park_central_desc">Пешеходные тропы и озеро</string>
+    <string name="park_botanical">Ботанический сад</string>
+    <string name="park_botanical_desc">Экзотические растения и цветы</string>
+    <string name="park_river">Парк у реки</string>
+    <string name="park_river_desc">Места для пикников и детская площадка</string>
+    <string name="park_pine">Сосновый бор</string>
+    <string name="park_pine_desc">Лесопарк с велодорожками</string>
+
+    <string name="shop_mega">Мега Молл</string>
+    <string name="shop_mega_desc">Более 200 магазинов и фуд-корт</string>
+    <string name="shop_fashion">Модный проспект</string>
+    <string name="shop_fashion_desc">Бутики люксовых брендов</string>
+    <string name="shop_elec">Электроника Плаза</string>
+    <string name="shop_elec_desc">Новинки гаджетов и техники</string>
+    <string name="shop_outlet">Outlet City</string>
+    <string name="shop_outlet_desc">Скидки до 70%</string>
+
+    <string name="kids_adventure">Детский парк приключений</string>
+    <string name="kids_adventure_desc">Батуты, скалодромы</string>
+    <string name="kids_museum">Детский музей</string>
+    <string name="kids_museum_desc">Интерактивные научные экспонаты</string>
+    <string name="kids_zoo">Зоопарк «Погладь зверя»</string>
+    <string name="kids_zoo_desc">Кролики, козлята, мини-пиги</string>
+    <string name="kids_kidzania">Кидзания</string>
+    <string name="kids_kidzania_desc">Город профессий для детей</string>
 </resources>

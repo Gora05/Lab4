@@ -34,6 +34,14 @@ class MainActivity : AppCompatActivity() {
         navController = navHostFragment.navController
 
         drawerLayout = binding.drawerLayout
+        if (resources.configuration.smallestScreenWidthDp >= 600) {
+            drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_OPEN)
+            supportActionBar?.setDisplayHomeAsUpEnabled(false)
+            drawerLayout.open()
+        } else {
+            drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+        }
+
         appBarConfiguration = AppBarConfiguration(
             setOf(R.id.homeFragment, R.id.categoriesFragment, R.id.aboutFragment),
             drawerLayout

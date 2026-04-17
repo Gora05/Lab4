@@ -34,7 +34,10 @@ class HomeFragment : Fragment() {
 
         val popularRecommendations = DataSource.recommendations.take(5)
         binding.rvPopularRecommendations.layoutManager = LinearLayoutManager(requireContext())
-        binding.rvPopularRecommendations.adapter = RecommendationAdapter(popularRecommendations) { recommendation ->
+        binding.rvPopularRecommendations.adapter = RecommendationAdapter(
+            requireContext(),
+            popularRecommendations
+        ) { recommendation ->
             sharedViewModel.selectRecommendation(recommendation.id)
             view.findNavController().navigate(R.id.detailFragment)
         }

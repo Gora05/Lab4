@@ -30,7 +30,10 @@ class CategoriesFragment : Fragment() {
         sharedViewModel = ViewModelProvider(requireActivity())[SharedViewModel::class.java]
 
         binding.rvCategories.layoutManager = LinearLayoutManager(requireContext())
-        binding.rvCategories.adapter = CategoryAdapter(DataSource.categories) { category ->
+        binding.rvCategories.adapter = CategoryAdapter(
+            requireContext(),
+            DataSource.categories
+        ) { category ->
             sharedViewModel.selectCategory(category.id)
             view.findNavController().navigate(R.id.categoryDetailFragment)
         }

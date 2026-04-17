@@ -32,11 +32,14 @@ class CategoryDetailFragment : Fragment() {
         sharedViewModel.selectedCategoryId.observe(viewLifecycleOwner) { categoryId ->
             if (categoryId != null) {
                 val category = DataSource.categories.find { it.id == categoryId }
-                binding.tvCategoryTitle.text = category?.name ?: "Категория"
+                binding.tvCategoryTitle.text = category?.let { getString(it.nameResId) } ?: getString(R.string.category_default)
 
                 val recommendations = DataSource.getRecommendationsForCategory(categoryId)
                 binding.rvRecommendations.layoutManager = LinearLayoutManager(requireContext())
-                binding.rvRecommendations.adapter = RecommendationAdapter(recommendations) { recommendation ->
+                binding.rvRecommendations.adapter = RecommendationAdapter(
+                    requireContext(),
+                    recommendations
+                ) { recommendation ->
                     sharedViewModel.selectRecommendation(recommendation.id)
                     view.findNavController().navigate(R.id.detailFragment)
                 }

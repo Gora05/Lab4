@@ -30,8 +30,8 @@ class DetailFragment : Fragment() {
             if (recommendationId != null) {
                 val recommendation = DataSource.getRecommendationById(recommendationId)
                 if (recommendation != null) {
-                    binding.tvDetailTitle.text = recommendation.name
-                    binding.tvDetailDescription.text = recommendation.description
+                    binding.tvDetailTitle.text = getString(recommendation.nameResId)
+                    binding.tvDetailDescription.text = getString(recommendation.descriptionResId)
                     binding.ivDetailImage.setImageResource(recommendation.imageResId)
                 }
             }

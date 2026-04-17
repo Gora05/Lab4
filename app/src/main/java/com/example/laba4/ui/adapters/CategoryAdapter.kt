@@ -1,5 +1,6 @@
 package com.example.laba4.adapters
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,6 +11,7 @@ import com.example.laba4.R
 import com.example.laba4.data.Category
 
 class CategoryAdapter(
+    private val context: Context,
     private val items: List<Category>,
     private val onItemClick: (Category) -> Unit
 ) : RecyclerView.Adapter<CategoryAdapter.ViewHolder>() {
@@ -21,7 +23,7 @@ class CategoryAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(items[position], onItemClick)
+        holder.bind(context, items[position], onItemClick)
     }
 
     override fun getItemCount() = items.size
@@ -30,8 +32,8 @@ class CategoryAdapter(
         private val name: TextView = itemView.findViewById(R.id.tv_category_name)
         private val icon: ImageView = itemView.findViewById(R.id.iv_category_icon)
 
-        fun bind(category: Category, clickListener: (Category) -> Unit) {
-            name.text = category.name
+        fun bind(context: Context, category: Category, clickListener: (Category) -> Unit) {
+            name.text = context.getString(category.nameResId)
             icon.setImageResource(category.iconResId)
             itemView.setOnClickListener { clickListener(category) }
         }

@@ -1,5 +1,6 @@
 package com.example.laba4.adapters
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,6 +11,7 @@ import com.example.laba4.R
 import com.example.laba4.data.Recommendation
 
 class RecommendationAdapter(
+    private val context: Context,
     private val items: List<Recommendation>,
     private val onItemClick: (Recommendation) -> Unit
 ) : RecyclerView.Adapter<RecommendationAdapter.ViewHolder>() {
@@ -21,7 +23,7 @@ class RecommendationAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(items[position], onItemClick)
+        holder.bind(context, items[position], onItemClick)
     }
 
     override fun getItemCount() = items.size
@@ -31,9 +33,9 @@ class RecommendationAdapter(
         private val description: TextView = itemView.findViewById(R.id.tv_description)
         private val image: ImageView = itemView.findViewById(R.id.iv_icon)
 
-        fun bind(item: Recommendation, clickListener: (Recommendation) -> Unit) {
-            title.text = item.name
-            description.text = item.description
+        fun bind(context: Context, item: Recommendation, clickListener: (Recommendation) -> Unit) {
+            title.text = context.getString(item.nameResId)
+            description.text = context.getString(item.descriptionResId)
             image.setImageResource(item.imageResId)
             itemView.setOnClickListener { clickListener(item) }
         }
