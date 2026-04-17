@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:title="Категории">
+        <menu>
+            <item
+                android:id="@+id/nav_coffee"
+                android:icon="@drawable/ic_coffee"
+                android:title="Кофейни" />
+            <item
+                android:id="@+id/nav_restaurants"
+                android:icon="@drawable/ic_restaurant"
+                android:title="Рестораны" />
+            <item
+                android:id="@+id/nav_parks"
+                android:icon="@drawable/ic_park"
+                android:title="Парки" />
+            <item
+                android:id="@+id/nav_shopping"
+                android:icon="@drawable/ic_shopping"
+                android:title="Торговые центры" />
+            <item
+                android:id="@+id/nav_kids"
+                android:icon="@drawable/ic_kids"
+                android:title="Для детей" />
+        </menu>
+    </item>
+    <item
+        android:id="@+id/aboutFragment"
+        android:icon="@drawable/ic_info"
+        android:title="О приложении" />
+    <item
+        android:id="@+id/settingsFragment"
+        android:icon="@drawable/ic_settings"
+        android:title="Настройки" />
+</menu>
